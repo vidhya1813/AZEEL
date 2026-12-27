@@ -2,6 +2,7 @@
 blender/
 tests/
 scripts/
+docs/
 .data/
 .claude/
 .env

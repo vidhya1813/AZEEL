@@ -1,6 +1,14 @@
+<a href="https://azeel-motorcycling.vercel.app">
+  <img src="docs/readme-banner.svg" width="100%" alt="AZEEL: a Classic 350 switches on its headlamp, lights the name behind it, then changes through four of its colours">
+</a>
+
 # AZEEL (أصيل)
 
 **The Art of Pure Motorcycling.** Born original. Built timeless.
+
+**Live site: [azeel-motorcycling.vercel.app](https://azeel-motorcycling.vercel.app)**
+
+[Motorcycles](https://azeel-motorcycling.vercel.app/motorcycles) · [3D showroom](https://azeel-motorcycling.vercel.app/showroom) · [Compare](https://azeel-motorcycling.vercel.app/compare) · [Showrooms in Tamil Nadu](https://azeel-motorcycling.vercel.app/tamil-nadu)
 
 A Royal Enfield showroom for Tamil Nadu: 17 motorcycles in 3D, 94 colours, comparison, 342 official showroom and service listings, booking with tracking, an AI companion and an admin dashboard.
 
