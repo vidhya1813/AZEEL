@@ -1,0 +1,1851 @@
+{
+ "capturedAt": "2026-12-27",
+ "publisher": "Royal Enfield India (royalenfield.com)",
+ "motorcycles": [
+  {
+   "slug": "classic-350",
+   "name": "Classic 350",
+   "family": "Heritage",
+   "headline": "The shape everyone draws from memory",
+   "tagline": "A long-stroke single in its Sunday best.",
+   "story": "Teardrop tank, nacelle headlamp, deep mudguards. The Classic 350 is the outline most people picture when they hear the word motorcycle, carried by a long-stroke 349 cc single that does its best work early in the rev range.",
+   "price": {
+    "low": 188934,
+    "high": 226069,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/classic-350/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, air-oil cooled",
+    "cc": 349,
+    "power": "20.2 bhp @ 6,100 rpm",
+    "powerBhp": 20.2,
+    "torque": "27 Nm @ 4,000 rpm",
+    "torqueNm": 27,
+    "cylinders": 1,
+    "gearbox": "5-speed",
+    "compression": "9.5:1",
+    "bore": "72 x 85.8 mm",
+    "wheelbase": 1390,
+    "clearance": 170,
+    "seat": 805,
+    "kerb": 195,
+    "fuel": 13,
+    "front": "300 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Dual channel",
+    "suspF": "41 mm telescopic, 130 mm travel",
+    "suspR": "Twin shocks, 6-step preload"
+   },
+   "colours": [
+    {
+     "id": "redditch-red",
+     "name": "Redditch Red",
+     "tank": "#7E1518",
+     "panel": "#7E1518",
+     "stripe": "#C6A15B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "madras-red",
+     "name": "Madras Red",
+     "tank": "#6D1A1E",
+     "panel": "#141414",
+     "stripe": "#C6A15B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "medallion-bronze",
+     "name": "Medallion Bronze",
+     "tank": "#6A4527",
+     "panel": "#1A1715",
+     "stripe": "#C6A15B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "emerald",
+     "name": "Emerald",
+     "tank": "#14392C",
+     "panel": "#14392C",
+     "stripe": "#C6A15B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "gorkha-green",
+     "name": "Gorkha Green",
+     "tank": "#3E4632",
+     "panel": "#3E4632",
+     "stripe": "#8D8461",
+     "matte": true,
+     "engine": "silver"
+    },
+    {
+     "id": "commando-sand",
+     "name": "Commando Sand",
+     "tank": "#9A835D",
+     "panel": "#9A835D",
+     "stripe": "#3B3225",
+     "matte": true,
+     "engine": "silver"
+    },
+    {
+     "id": "signature-white",
+     "name": "Signature White",
+     "tank": "#DDD6C4",
+     "panel": "#DDD6C4",
+     "stripe": "#7E1518",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "gun-grey",
+     "name": "Gun Grey",
+     "tank": "#4A4D50",
+     "panel": "#1B1C1E",
+     "stripe": "#C6A15B",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "stealth-black",
+     "name": "Stealth Black",
+     "tank": "#101113",
+     "panel": "#101113",
+     "stripe": "#5A4A2B",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     120,
+     80,
+     18
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "heritage",
+    "weekend",
+    "touring"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "bullet-350",
+   "name": "Bullet 350",
+   "family": "Heritage",
+   "headline": "One bench, one beat, no fuss",
+   "tagline": "The plain-spoken original.",
+   "story": "The Bullet name goes back to 1932. This one keeps the single-piece bench seat, squared side boxes and tank stripes, and pairs them with the same 349 cc long-stroke engine as its Classic sibling.",
+   "price": {
+    "low": 166981,
+    "high": 211250,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/bullet-350/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, air-oil cooled",
+    "cc": 349,
+    "power": "20.2 bhp @ 6,100 rpm",
+    "powerBhp": 20.2,
+    "torque": "27 Nm @ 4,000 rpm",
+    "torqueNm": 27,
+    "cylinders": 1,
+    "gearbox": null,
+    "compression": null,
+    "wheelbase": 1390,
+    "clearance": null,
+    "seat": 805,
+    "kerb": null,
+    "fuel": 13,
+    "front": "300 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Single or dual channel by variant",
+    "suspF": "41 mm telescopic, 130 mm travel",
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "black-gold",
+     "name": "Black Gold",
+     "tank": "#0E0E0F",
+     "panel": "#0E0E0F",
+     "stripe": "#C79A3F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "standard-black",
+     "name": "Standard Black",
+     "tank": "#121213",
+     "panel": "#121213",
+     "stripe": "#C9A35A",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "standard-maroon",
+     "name": "Standard Maroon",
+     "tank": "#4B1216",
+     "panel": "#4B1216",
+     "stripe": "#C9A35A",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "military-black",
+     "name": "Military Black",
+     "tank": "#17181A",
+     "panel": "#17181A",
+     "stripe": "#17181A",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "battalion-black",
+     "name": "Battalion Black",
+     "tank": "#1A1C1B",
+     "panel": "#1A1C1B",
+     "stripe": "#8C7A4A",
+     "matte": false,
+     "engine": "silver"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     120,
+     80,
+     18
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "heritage",
+    "value",
+    "touring"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "goan-classic-350",
+   "name": "Goan Classic 350",
+   "family": "Bobber",
+   "headline": "A Classic that stayed at the beach",
+   "tagline": "Whitewalls, ape bars and one good seat.",
+   "story": "Take the Classic 350, cut the mudguards short, drop the saddle to 750 mm and raise the bars. The result is a factory bobber with whitewall tubeless tyres and very little interest in being on time.",
+   "price": {
+    "low": 227114,
+    "high": 230012,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/goan-classic-350/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, air-oil cooled",
+    "cc": 349,
+    "power": "20.2 bhp @ 6,100 rpm",
+    "powerBhp": 20.2,
+    "torque": "27 Nm @ 4,000 rpm",
+    "torqueNm": 27,
+    "cylinders": 1,
+    "gearbox": "5-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1400,
+    "clearance": 170,
+    "seat": 750,
+    "kerb": 197,
+    "fuel": 13,
+    "front": "300 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Dual channel",
+    "suspF": "41 mm telescopic, 130 mm travel",
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "trip-teal",
+     "name": "Trip Teal",
+     "tank": "#1C6A6E",
+     "panel": "#1C6A6E",
+     "stripe": "#E2C98F",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "purple-haze",
+     "name": "Purple Haze",
+     "tank": "#43265A",
+     "panel": "#43265A",
+     "stripe": "#D8B56A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "rave-red",
+     "name": "Rave Red",
+     "tank": "#8C1B22",
+     "panel": "#8C1B22",
+     "stripe": "#E2C98F",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "shack-black",
+     "name": "Shack Black",
+     "tank": "#111214",
+     "panel": "#111214",
+     "stripe": "#B08A45",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     130,
+     90,
+     16
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "style",
+    "weekend"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "classic-650",
+   "name": "Classic 650",
+   "family": "Heritage",
+   "headline": "The Classic, with a second cylinder",
+   "tagline": "Same silhouette. Twice the pulse.",
+   "story": "The familiar nacelle and teardrop, built around the 648 cc parallel twin. Two peashooters, a wider engine and highway pace that the 350 was never meant to hold.",
+   "price": {
+    "low": 364856,
+    "high": 379252,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/classic-650/",
+    "capturedAt": "2026-12-27",
+    "note": "The official page headline also quotes from ₹3.67 lakh."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "34.6 kW @ 7,250 rpm",
+    "powerBhp": 46.4,
+    "torque": "52.3 Nm @ 5,650 rpm",
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1475,
+    "clearance": 154,
+    "seat": 800,
+    "kerb": 243,
+    "fuel": 14.8,
+    "front": "320 mm disc",
+    "rear": "300 mm disc",
+    "abs": "Dual channel",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "vallam-red",
+     "name": "Vallam Red",
+     "tank": "#7A171B",
+     "panel": "#E0D7C2",
+     "stripe": "#D2AC63",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "bruntingthorpe-blue",
+     "name": "Bruntingthorpe Blue",
+     "tank": "#6F8FA3",
+     "panel": "#E0D7C2",
+     "stripe": "#D2AC63",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "teal",
+     "name": "Teal",
+     "tank": "#1F5A5C",
+     "panel": "#1F5A5C",
+     "stripe": "#D2AC63",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "black-chrome",
+     "name": "Black Chrome",
+     "tank": "#1A1A1C",
+     "panel": "#0E0E0F",
+     "stripe": "#C9A35A",
+     "matte": false,
+     "engine": "silver"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     140,
+     70,
+     18
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "highway",
+    "heritage",
+    "touring"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "bullet-650",
+   "name": "Bullet 650",
+   "family": "Heritage",
+   "headline": "The old name, the big twin",
+   "tagline": "A Bullet that eats state highways.",
+   "story": "Bench seat, stripes and a nacelle headlamp, now with the 648 cc parallel twin underneath. It is the Bullet for riders whose Sunday loop crosses a district border.",
+   "price": {
+    "low": 364856,
+    "high": 364856,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/bullet-650/",
+    "capturedAt": "2026-12-27",
+    "note": "The page's own FAQ gives seat height as 795 mm; its specification table says 800 mm."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "34.6 kW @ 7,250 rpm",
+    "powerBhp": 46.4,
+    "torque": "52.3 Nm @ 5,650 rpm",
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "bore": "78 x 67.8 mm",
+    "wheelbase": 1480,
+    "clearance": 154,
+    "seat": 800,
+    "kerb": 243,
+    "fuel": 14.8,
+    "front": "320 mm disc",
+    "rear": "300 mm disc",
+    "abs": "Dual channel",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "cannon-black",
+     "name": "Cannon Black",
+     "tank": "#0F1011",
+     "panel": "#0F1011",
+     "stripe": "#C99F4C",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "battleship-blue",
+     "name": "Battleship Blue",
+     "tank": "#2E4152",
+     "panel": "#2E4152",
+     "stripe": "#D2AC63",
+     "matte": false,
+     "engine": "silver"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     140,
+     70,
+     18
+    ]
+   ],
+   "tyresListed": false,
+   "uses": [
+    "highway",
+    "heritage",
+    "touring"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "hunter-350",
+   "name": "Hunter 350",
+   "family": "Roadster",
+   "headline": "Shorter, lighter, quicker on its feet",
+   "tagline": "The city one.",
+   "story": "Seventeen-inch alloys, the shortest wheelbase in the 350 family and 181 kg at the kerb. Same engine note, much smaller turning circle. The easiest way into the range.",
+   "price": {
+    "low": 137640,
+    "high": 169804,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/hunter-350/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, air-oil cooled",
+    "cc": 349,
+    "power": "20.2 bhp @ 6,100 rpm",
+    "powerBhp": 20.2,
+    "torque": "27 Nm @ 4,000 rpm",
+    "torqueNm": 27,
+    "cylinders": 1,
+    "gearbox": "5-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1370,
+    "clearance": 160,
+    "seat": 790,
+    "kerb": 181,
+    "fuel": 13,
+    "front": "300 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Dual channel (base variant differs)",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "rebel-blue",
+     "name": "Rebel Blue",
+     "tank": "#1D3F73",
+     "panel": "#E3DED2",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "london-red",
+     "name": "London Red",
+     "tank": "#8E1D1F",
+     "panel": "#141416",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "rio-white",
+     "name": "Rio White",
+     "tank": "#DEDAD0",
+     "panel": "#1A1B1D",
+     "stripe": "#8E1D1F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "dapper-grey",
+     "name": "Dapper Grey",
+     "tank": "#6A6E72",
+     "panel": "#1A1B1D",
+     "stripe": "#C8B27A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "moonshot-white",
+     "name": "Moonshot White",
+     "tank": "#E2E0DA",
+     "panel": "#22252A",
+     "stripe": "#2C5C8E",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "mumbai-yellow",
+     "name": "Mumbai Yellow",
+     "tank": "#C9971E",
+     "panel": "#141416",
+     "stripe": "#141416",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "graphite-grey",
+     "name": "Graphite Grey",
+     "tank": "#3E4144",
+     "panel": "#17181A",
+     "stripe": "#C9971E",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "tokyo-black",
+     "name": "Tokyo Black",
+     "tank": "#131416",
+     "panel": "#131416",
+     "stripe": "#8E1D1F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "tarmac-black",
+     "name": "Tarmac Black",
+     "tank": "#18191B",
+     "panel": "#18191B",
+     "stripe": "#5C5F63",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "factory-black",
+     "name": "Factory Black",
+     "tank": "#111112",
+     "panel": "#111112",
+     "stripe": "#6A6E72",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     110,
+     70,
+     17
+    ],
+    [
+     140,
+     70,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "beginner",
+    "value"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "meteor-350",
+   "name": "Meteor 350",
+   "family": "Cruiser",
+   "headline": "Feet forward, horizon ahead",
+   "tagline": "A small cruiser with a long day in it.",
+   "story": "A 765 mm seat, forward-set pegs and a 15-litre tank. The Meteor 350 uses the 349 cc single for unhurried distance: Chennai to Puducherry down the coast road, and home the long way.",
+   "price": {
+    "low": 201590,
+    "high": 223077,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/meteor/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, air-oil cooled",
+    "cc": 349,
+    "power": "20.2 bhp @ 6,100 rpm",
+    "powerBhp": 20.2,
+    "torque": "27 Nm @ 4,000 rpm",
+    "torqueNm": 27,
+    "cylinders": 1,
+    "gearbox": "5-speed",
+    "compression": "9.5:1",
+    "bore": "72 x 85.8 mm",
+    "wheelbase": 1400,
+    "clearance": 170,
+    "seat": 765,
+    "kerb": 191,
+    "fuel": 15,
+    "front": "300 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Dual channel",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "aurora-retro-green",
+     "name": "Aurora Retro Green",
+     "tank": "#4F6B57",
+     "panel": "#4F6B57",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "aurora-red",
+     "name": "Aurora Red",
+     "tank": "#7E1C1E",
+     "panel": "#7E1C1E",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "stellar-marine-blue",
+     "name": "Stellar Marine Blue",
+     "tank": "#1C3557",
+     "panel": "#1C3557",
+     "stripe": "#C8B27A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "stellar-matt-grey",
+     "name": "Stellar Matt Grey",
+     "tank": "#55585B",
+     "panel": "#55585B",
+     "stripe": "#C8B27A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "supernova-black",
+     "name": "Supernova Black",
+     "tank": "#121315",
+     "panel": "#121315",
+     "stripe": "#B9914A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "fireball-orange",
+     "name": "Fireball Orange",
+     "tank": "#B5521D",
+     "panel": "#17181A",
+     "stripe": "#B5521D",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "fireball-grey",
+     "name": "Fireball Grey",
+     "tank": "#5D6063",
+     "panel": "#17181A",
+     "stripe": "#B5521D",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "rave-red",
+     "name": "Rave Red",
+     "tank": "#8C1B22",
+     "panel": "#17181A",
+     "stripe": "#8C1B22",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     140,
+     70,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "touring",
+    "beginner",
+    "highway",
+    "short-rider"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "super-meteor-650",
+   "name": "Super Meteor 650",
+   "family": "Cruiser",
+   "headline": "The long, low flagship",
+   "tagline": "Fifteen hundred millimetres of calm.",
+   "story": "The longest road wheelbase in the family, a 740 mm seat and the 648 cc twin with two low-slung silencers. Made for four-lane mornings.",
+   "price": {
+    "low": 405988,
+    "high": 439960,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/super-meteor-650/",
+    "capturedAt": "2026-12-27",
+    "note": "Structured data on the same page also lists ₹4,02,965 to ₹4,36,685. AZEEL shows the price printed on the page."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "47 PS @ 7,250 rpm",
+    "powerBhp": 46.4,
+    "torque": "52.3 Nm @ 5,650 rpm",
+    "gearbox": null,
+    "compression": null,
+    "wheelbase": 1500,
+    "clearance": null,
+    "seat": 740,
+    "kerb": 241,
+    "fuel": 15.7,
+    "front": "320 mm disc",
+    "rear": "300 mm disc",
+    "abs": "Dual channel, switchable",
+    "suspF": "43 mm upside-down, 120 mm travel",
+    "suspR": "Twin shocks, 101 mm travel"
+   },
+   "colours": [
+    {
+     "id": "celestial-red",
+     "name": "Celestial Red",
+     "tank": "#6F1419",
+     "panel": "#6F1419",
+     "stripe": "#D9C08A",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "celestial-blue",
+     "name": "Celestial Blue",
+     "tank": "#29475F",
+     "panel": "#29475F",
+     "stripe": "#D9C08A",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "interstellar-green",
+     "name": "Interstellar Green",
+     "tank": "#24453A",
+     "panel": "#101112",
+     "stripe": "#B99A5B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "interstellar-grey",
+     "name": "Interstellar Grey",
+     "tank": "#5C6064",
+     "panel": "#101112",
+     "stripe": "#B99A5B",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "astral-black",
+     "name": "Astral Black",
+     "tank": "#0F1012",
+     "panel": "#0F1012",
+     "stripe": "#B9914A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "astral-green",
+     "name": "Astral Green",
+     "tank": "#1F3A30",
+     "panel": "#1F3A30",
+     "stripe": "#B9914A",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     150,
+     80,
+     16
+    ]
+   ],
+   "tyresListed": false,
+   "uses": [
+    "highway",
+    "touring",
+    "short-rider",
+    "pillion"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "shotgun-650",
+   "name": "Shotgun 650",
+   "family": "Bobber",
+   "headline": "Custom-shop attitude, factory bolts",
+   "tagline": "Floating seat. Blacked-out twin.",
+   "story": "A bobber that can swap its solo saddle for a pillion seat or a rack. The 648 cc twin is finished dark and the stance is all shoulders.",
+   "price": {
+    "low": 401002,
+    "high": 416139,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/shotgun-650/",
+    "capturedAt": "2026-12-27",
+    "note": "Structured data on the same page also lists ₹3,98,017 to ₹4,13,042. AZEEL shows the price printed on the page."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "34.6 kW @ 7,250 rpm",
+    "powerBhp": 46.4,
+    "torque": "52.3 Nm @ 5,650 rpm",
+    "gearbox": null,
+    "compression": null,
+    "wheelbase": 1465,
+    "clearance": 140,
+    "seat": 795,
+    "kerb": 240,
+    "fuel": 13.8,
+    "front": "320 mm disc",
+    "rear": "300 mm disc",
+    "abs": "Dual channel",
+    "suspF": "Upside-down big-piston fork, 120 mm travel",
+    "suspR": "Twin shocks, 90 mm travel"
+   },
+   "colours": [
+    {
+     "id": "plasma-blue",
+     "name": "Plasma Blue",
+     "tank": "#23568C",
+     "panel": "#111214",
+     "stripe": "#D9DCE0",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "drill-green",
+     "name": "Drill Green",
+     "tank": "#45503F",
+     "panel": "#111214",
+     "stripe": "#B99A5B",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "stencil-white",
+     "name": "Stencil White",
+     "tank": "#D9D6CD",
+     "panel": "#111214",
+     "stripe": "#B5521D",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "sheet-metal-grey",
+     "name": "Sheet Metal Grey",
+     "tank": "#6A6E72",
+     "panel": "#111214",
+     "stripe": "#B99A5B",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     18
+    ],
+    [
+     150,
+     70,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "style",
+    "city",
+    "highway"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "interceptor-650",
+   "name": "Interceptor 650",
+   "family": "Roadster",
+   "headline": "The sixties roadster, rewound",
+   "tagline": "Wide bars, flat bench, two pipes.",
+   "story": "A quilted bench, a teardrop tank and a parallel twin with a silencer on each side. The Interceptor 650 rides like a photograph from 1965 that happens to start every morning.",
+   "price": {
+    "low": 337909,
+    "high": 369137,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/interceptor/",
+    "capturedAt": "2026-12-27",
+    "note": "Structured data on the same page also lists ₹3,44,254 to ₹3,66,390. AZEEL shows the price printed on the page."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "34.9 kW @ 7,250 rpm",
+    "powerBhp": 46.8,
+    "torque": "52.3 Nm @ 5,150 rpm",
+    "gearbox": null,
+    "compression": null,
+    "wheelbase": 1398,
+    "clearance": null,
+    "seat": null,
+    "kerb": 218,
+    "fuel": 13.7,
+    "front": "320 mm disc",
+    "rear": "240 mm disc",
+    "abs": "Dual channel",
+    "suspF": "41 mm telescopic, 130 mm travel",
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "sunset-strip",
+     "name": "Sunset Strip",
+     "tank": "#8A1E1E",
+     "panel": "#111112",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "canyon-red",
+     "name": "Canyon Red",
+     "tank": "#7C191B",
+     "panel": "#7C191B",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "cali-green",
+     "name": "Cali Green",
+     "tank": "#2D4A35",
+     "panel": "#2D4A35",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "barcelona-blue",
+     "name": "Barcelona Blue",
+     "tank": "#23486E",
+     "panel": "#111112",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "black-ray",
+     "name": "Black Ray",
+     "tank": "#101113",
+     "panel": "#101113",
+     "stripe": "#B9914A",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "mark-2",
+     "name": "Mark 2",
+     "tank": "#B9BABC",
+     "panel": "#B9BABC",
+     "stripe": "#8A1E1E",
+     "matte": false,
+     "engine": "silver"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     18
+    ],
+    [
+     130,
+     70,
+     18
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "highway",
+    "weekend",
+    "heritage",
+    "sport"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "continental-gt-650",
+   "name": "Continental GT 650",
+   "family": "Cafe Racer",
+   "headline": "From one cafe to the next, promptly",
+   "tagline": "Clip-ons and a long tank.",
+   "story": "The cafe racer of the family: low bars, rear-set pegs, a sculpted long tank and the same parallel twin tuned by geometry for bends.",
+   "price": {
+    "low": 358427,
+    "high": 387667,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/continental-gt/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 52.3,
+    "power": "34.9 kW @ 7,150 rpm",
+    "powerBhp": 46.8,
+    "torque": "52.3 Nm @ 5,150 rpm",
+    "gearbox": "6-speed",
+    "compression": null,
+    "wheelbase": 1398,
+    "clearance": 174,
+    "seat": 804,
+    "kerb": 214,
+    "fuel": 12.5,
+    "front": "320 mm disc",
+    "rear": "240 mm disc",
+    "abs": "Dual channel",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "british-racing-green",
+     "name": "British Racing Green",
+     "tank": "#12372A",
+     "panel": "#12372A",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "rocker-red",
+     "name": "Rocker Red",
+     "tank": "#93191C",
+     "panel": "#93191C",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "mr-clean",
+     "name": "Mr Clean",
+     "tank": "#BFC1C4",
+     "panel": "#BFC1C4",
+     "stripe": "#8A1E1E",
+     "matte": false,
+     "engine": "silver"
+    },
+    {
+     "id": "apex-grey",
+     "name": "Apex Grey",
+     "tank": "#5A5E62",
+     "panel": "#17181A",
+     "stripe": "#B5521D",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     18
+    ],
+    [
+     130,
+     70,
+     18
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "sport",
+    "weekend",
+    "style"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "bear-650",
+   "name": "Bear 650",
+   "family": "Scrambler",
+   "headline": "A desert plate and a two-into-one",
+   "tagline": "Race-number scrambler.",
+   "story": "Side number boards, a 19-inch front wheel, block-pattern tyres and a two-into-one exhaust. The Bear 650 brings the twin to roads that stop pretending to be roads.",
+   "price": {
+    "low": 375393,
+    "high": 397538,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/bear-650/",
+    "capturedAt": "2026-12-27",
+    "note": "The official page headline also quotes from ₹3.78 lakh."
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 648,
+    "cylinders": 2,
+    "torqueNm": 56.5,
+    "power": "47.4 PS @ 7,150 rpm",
+    "powerBhp": 46.8,
+    "torque": "56.5 Nm @ 5,150 rpm",
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1460,
+    "clearance": 184,
+    "seat": null,
+    "kerb": 216,
+    "fuel": null,
+    "front": "320 mm disc",
+    "rear": "270 mm disc",
+    "abs": "Dual channel, switchable",
+    "suspF": "43 mm upside-down",
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "two-four-nine",
+     "name": "Two Four Nine",
+     "tank": "#D8D2C2",
+     "panel": "#1E5C45",
+     "stripe": "#C24A1E",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "petrol-green",
+     "name": "Petrol Green",
+     "tank": "#22504D",
+     "panel": "#22504D",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "wild-honey",
+     "name": "Wild Honey",
+     "tank": "#B97C1E",
+     "panel": "#B97C1E",
+     "stripe": "#141416",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "golden-shadow",
+     "name": "Golden Shadow",
+     "tank": "#1B1A18",
+     "panel": "#1B1A18",
+     "stripe": "#C79A3F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "boardwalk-white",
+     "name": "Boardwalk White",
+     "tank": "#DDD8CB",
+     "panel": "#DDD8CB",
+     "stripe": "#23486E",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     140,
+     80,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "trail",
+    "weekend",
+    "style",
+    "highway"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "scram-440",
+   "name": "Scram 440",
+   "family": "Scrambler",
+   "headline": "Half town, half trail",
+   "tagline": "The adventure bike's younger cousin.",
+   "story": "Himalayan bones with the screen and racks removed. A 443 cc long-stroke single, 200 mm of clearance and a 19-inch front wheel for potholes, shortcuts and bad ideas.",
+   "price": {
+    "low": 223131,
+    "high": 230641,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/scram-440/",
+    "capturedAt": "2026-12-27",
+    "note": "The official page headline also quotes from ₹2.24 lakh."
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, SOHC, air-cooled",
+    "cc": 443,
+    "power": "25.4 bhp @ 6,250 rpm",
+    "powerBhp": 25.4,
+    "torque": "34 Nm @ 4,000 rpm",
+    "torqueNm": 34,
+    "cylinders": 1,
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "bore": "81 x 86 mm",
+    "wheelbase": 1460,
+    "clearance": 200,
+    "seat": 795,
+    "kerb": 196,
+    "fuel": 15,
+    "front": "300 mm disc",
+    "rear": "240 mm disc",
+    "abs": "Dual channel, switchable at rear",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "force-teal",
+     "name": "Force Teal",
+     "tank": "#1E5F63",
+     "panel": "#17181A",
+     "stripe": "#D98E2B",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "force-blue",
+     "name": "Force Blue",
+     "tank": "#24507F",
+     "panel": "#17181A",
+     "stripe": "#D9DCE0",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "force-grey",
+     "name": "Force Grey",
+     "tank": "#66696C",
+     "panel": "#17181A",
+     "stripe": "#D98E2B",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "trail-green",
+     "name": "Trail Green",
+     "tank": "#465441",
+     "panel": "#17181A",
+     "stripe": "#B9A06A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "trail-blue",
+     "name": "Trail Blue",
+     "tank": "#2C4660",
+     "panel": "#17181A",
+     "stripe": "#B9A06A",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     100,
+     90,
+     19
+    ],
+    [
+     120,
+     90,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "trail",
+    "beginner"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "himalayan-440",
+   "name": "Himalayan 440",
+   "family": "Adventure",
+   "headline": "The simple mountain goat",
+   "tagline": "Air-cooled, 21-inch, unbothered.",
+   "story": "The straightforward Himalayan: air-cooled 443 cc single, 220 mm of clearance and 34 Nm that arrives where first-gear climbs need it. From the Nilgiris upward.",
+   "price": {
+    "low": 229000,
+    "high": 229000,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/himalayan-440/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Single cylinder, 4-stroke, SOHC, air-cooled",
+    "cc": 443,
+    "power": "25.4 bhp @ 6,250 rpm",
+    "powerBhp": 25.4,
+    "torque": "34 Nm @ 4,000 rpm",
+    "torqueNm": 34,
+    "cylinders": 1,
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1460,
+    "clearance": 220,
+    "seat": 800,
+    "kerb": 199,
+    "fuel": 15,
+    "front": "300 mm disc",
+    "rear": "240 mm disc",
+    "abs": "Dual channel, switchable at rear",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "mustang-brown",
+     "name": "Mustang Brown",
+     "tank": "#5A4030",
+     "panel": "#5A4030",
+     "stripe": "#C9A35A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "nelong-white",
+     "name": "Nelong White",
+     "tank": "#D9D7D0",
+     "panel": "#D9D7D0",
+     "stripe": "#5A5E62",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "sela-black",
+     "name": "Sela Black",
+     "tank": "#17181A",
+     "panel": "#17181A",
+     "stripe": "#6A6E72",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     90,
+     90,
+     21
+    ],
+    [
+     120,
+     90,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "trail",
+    "touring",
+    "mountain",
+    "value"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "himalayan-450",
+   "name": "Himalayan 450",
+   "family": "Adventure",
+   "headline": "Built where the road gives up",
+   "tagline": "Forty horses and a long view.",
+   "story": "The liquid-cooled 452 cc single brings four valves, six gears and 40 Nm to an adventure chassis with 230 mm of clearance and a 17-litre tank.",
+   "price": {
+    "low": 305736,
+    "high": 337036,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/new-himalayan/",
+    "capturedAt": "2026-12-27",
+    "note": "The official page headline also quotes from ₹3.08 lakh."
+   },
+   "specs": {
+    "engine": "Liquid-cooled single, DOHC, 4 valves",
+    "cc": 452,
+    "power": "40.02 PS @ 8,000 rpm",
+    "powerBhp": 39.5,
+    "torque": "40 Nm @ 5,500 rpm",
+    "torqueNm": 40,
+    "cylinders": 1,
+    "gearbox": "6-speed",
+    "compression": "11.5:1",
+    "wheelbase": 1510,
+    "clearance": 230,
+    "seat": 825,
+    "kerb": 196,
+    "fuel": 17,
+    "front": "320 mm ventilated disc",
+    "rear": "270 mm ventilated disc",
+    "abs": "Dual channel, switchable",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "kamet-white",
+     "name": "Kamet White",
+     "tank": "#DDDBD4",
+     "panel": "#DDDBD4",
+     "stripe": "#2B2D30",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "hanle-black",
+     "name": "Hanle Black",
+     "tank": "#141517",
+     "panel": "#141517",
+     "stripe": "#C79A3F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "kaza-brown",
+     "name": "Kaza Brown",
+     "tank": "#6B4C35",
+     "panel": "#6B4C35",
+     "stripe": "#D9C08A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "slate-himalayan-salt",
+     "name": "Slate Himalayan Salt",
+     "tank": "#55595D",
+     "panel": "#55595D",
+     "stripe": "#C98A7A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "slate-poppy-blue",
+     "name": "Slate Poppy Blue",
+     "tank": "#55595D",
+     "panel": "#55595D",
+     "stripe": "#3C76B0",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "mana-black",
+     "name": "Mana Black",
+     "tank": "#0F1011",
+     "panel": "#0F1011",
+     "stripe": "#3A3C3F",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     90,
+     90,
+     21
+    ],
+    [
+     140,
+     80,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "mountain",
+    "trail",
+    "touring",
+    "highway"
+   ],
+   "featured": true
+  },
+  {
+   "slug": "guerrilla-450",
+   "name": "Guerrilla 450",
+   "family": "Roadster",
+   "headline": "The 452 cc street fight",
+   "tagline": "Fat tyres, short temper.",
+   "story": "The liquid-cooled 452 cc single in a compact roadster on fat 17-inch rubber. At 185 kg it is the quick-witted one in the family.",
+   "price": {
+    "low": 259498,
+    "high": 284498,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/guerrilla-450/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Liquid-cooled single, DOHC, 4 valves",
+    "cc": 452,
+    "power": "40.02 PS @ 8,000 rpm",
+    "powerBhp": 39.5,
+    "torque": "40 Nm @ 5,500 rpm",
+    "torqueNm": 40,
+    "cylinders": 1,
+    "gearbox": "6-speed",
+    "compression": "11.5:1",
+    "wheelbase": 1440,
+    "clearance": 169,
+    "seat": 780,
+    "kerb": 185,
+    "fuel": 11,
+    "front": "310 mm ventilated disc",
+    "rear": "270 mm ventilated disc",
+    "abs": "Dual channel",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "brava-blue",
+     "name": "Brava Blue",
+     "tank": "#1F4E9A",
+     "panel": "#17181A",
+     "stripe": "#E3DED2",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "apex-red",
+     "name": "Apex Red",
+     "tank": "#9A1A1E",
+     "panel": "#17181A",
+     "stripe": "#D9DCE0",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "apex-green",
+     "name": "Apex Green",
+     "tank": "#2F4D38",
+     "panel": "#17181A",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "apex-black",
+     "name": "Apex Black",
+     "tank": "#131416",
+     "panel": "#131416",
+     "stripe": "#9A1A1E",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "peix-bronze",
+     "name": "Peix Bronze",
+     "tank": "#6F4F36",
+     "panel": "#17181A",
+     "stripe": "#D9C08A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "smoke-silver",
+     "name": "Smoke Silver",
+     "tank": "#8C8F93",
+     "panel": "#17181A",
+     "stripe": "#C24A1E",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "shadow-ash",
+     "name": "Shadow Ash",
+     "tank": "#4B4F4C",
+     "panel": "#17181A",
+     "stripe": "#B9A06A",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "twilight-blue",
+     "name": "Twilight Blue",
+     "tank": "#22314A",
+     "panel": "#22314A",
+     "stripe": "#B5521D",
+     "matte": false,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     120,
+     70,
+     17
+    ],
+    [
+     160,
+     60,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "city",
+    "sport",
+    "weekend"
+   ],
+   "featured": false
+  },
+  {
+   "slug": "himalayan-750",
+   "name": "Himalayan 750",
+   "family": "Adventure",
+   "headline": "The big twin goes over the pass",
+   "tagline": "743 cc and a proper fairing.",
+   "story": "The newest and largest Himalayan: a 743 cc air-oil cooled twin with 63 Nm, twin front discs, a half fairing and a 17.8-litre tank for crossing states in a sitting.",
+   "price": {
+    "low": 489490,
+    "high": 629000,
+    "basis": "Ex-showroom Chennai",
+    "sourceUrl": "https://www.royalenfield.com/in/en/motorcycles/himalayan-750/",
+    "capturedAt": "2026-12-27",
+    "note": null
+   },
+   "specs": {
+    "engine": "Parallel twin, 4-stroke, SOHC, air-oil cooled",
+    "cc": 743,
+    "cylinders": 2,
+    "power": "55 PS @ 7,000 rpm",
+    "powerBhp": 54.2,
+    "torque": "63 Nm @ 5,000 rpm",
+    "torqueNm": 63,
+    "gearbox": "6-speed",
+    "compression": "9.5:1",
+    "wheelbase": 1522,
+    "clearance": 205,
+    "seat": 815,
+    "kerb": 224,
+    "fuel": 17.8,
+    "front": "Twin 280 mm floating discs",
+    "rear": "255 mm disc",
+    "abs": "Dual channel, switchable at rear",
+    "suspF": null,
+    "suspR": null
+   },
+   "colours": [
+    {
+     "id": "aztec-green",
+     "name": "Aztec Green",
+     "tank": "#33473A",
+     "panel": "#33473A",
+     "stripe": "#D9B25F",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "antarctic-silver",
+     "name": "Antarctic Silver",
+     "tank": "#A9ACAF",
+     "panel": "#A9ACAF",
+     "stripe": "#2B2D30",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "siberia-white",
+     "name": "Siberia White",
+     "tank": "#DFDED9",
+     "panel": "#DFDED9",
+     "stripe": "#2B2D30",
+     "matte": false,
+     "engine": "black"
+    },
+    {
+     "id": "viking-bronze",
+     "name": "Viking Bronze",
+     "tank": "#70502F",
+     "panel": "#70502F",
+     "stripe": "#E3DED2",
+     "matte": true,
+     "engine": "black"
+    },
+    {
+     "id": "tectonic-black",
+     "name": "Tectonic Black",
+     "tank": "#131416",
+     "panel": "#131416",
+     "stripe": "#5A5E62",
+     "matte": true,
+     "engine": "black"
+    }
+   ],
+   "tyres": [
+    [
+     110,
+     80,
+     19
+    ],
+    [
+     150,
+     70,
+     17
+    ]
+   ],
+   "tyresListed": true,
+   "uses": [
+    "mountain",
+    "touring",
+    "highway",
+    "pillion"
+   ],
+   "featured": true
+  }
+ ]
+}

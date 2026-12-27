@@ -1,0 +1,10 @@
+# Only needed to build the models and run the tests, not to run the site.
+blender/
+tests/
+scripts/
+.data/
+.claude/
+.env
+.env.*
+*.log
+supabase/seed-demo.sql
