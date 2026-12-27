@@ -12,7 +12,7 @@ import { EngineButton, RevButton, useEngineOf } from '../sound/controls';
 import { play } from '../sound/player';
 import { TankChip } from '../ui';
 import { Bike, still, type Drive } from './Bike';
-import { StageBoundary, useOnScreen, useQuality } from './quality';
+import { KeepUp, StageBoundary, useOnScreen, useQuality, useSharpness } from './quality';
 import { FloorShadow, Studio } from './Studio';
 
 const RADIUS = 9;
@@ -87,6 +87,7 @@ function Walk({ yaw, reduced }: { yaw: React.RefObject<number>; reduced: boolean
 export default function Showroom({ bikes, first }: { bikes: Motorcycle[]; first: number }) {
   const n = bikes.length, step = (Math.PI * 2) / n;
   const box = useRef<HTMLDivElement>(null), on = useOnScreen(box), q = useQuality();
+  const [dpr, tire] = useSharpness(q);
   const [turn, setTurn] = useState(first), [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   const [picked, setPicked] = useState<Record<string, string>>({});
   const yaw = useRef(first * step), drag = useRef<{ x: number; yaw: number; moved: boolean } | null>(null);
@@ -121,7 +122,7 @@ export default function Showroom({ bikes, first }: { bikes: Motorcycle[]; first:
       onPointerCancel={() => { drag.current = null; yaw.current = turn * step; }}>
       {q && (
         <StageBoundary onFail={() => setFailed(true)}>
-          <Canvas className={cx('!absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')} dpr={q.dpr} frameloop={on ? 'always' : 'never'} aria-hidden="true"
+          <Canvas className={cx('!absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')} dpr={dpr} frameloop={on ? 'always' : 'never'} aria-hidden="true"
             gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.1, powerPreference: 'high-performance' }} camera={{ fov: 34, near: 0.1, far: 40, position: [0, 1.4, 0] }}>
             <color attach="background" args={['#120e0b']} /><fog attach="fog" args={['#120e0b', 9, 19]} />
             <Studio warm level={0.8} />
@@ -131,7 +132,8 @@ export default function Showroom({ bikes, first }: { bikes: Motorcycle[]; first:
               return away <= 3 && <Bay key={b.slug} bike={b} colour={colourOf(b)} angle={k * step} near={away <= (q.lite ? 1 : 2)} current={k === i} lite={q.lite} drive={drive} onReady={done} />;
             })}
             <Walk yaw={yaw} reduced={q.reduced} />
-          </Canvas>
+            <KeepUp ready={ready} onTired={tire} />
+            </Canvas>
         </StageBoundary>
       )}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#14110ef2_8%,transparent_52%)] md:bg-[linear-gradient(100deg,#14110ee0_4%,transparent_46%)]" />
@@ -143,7 +145,7 @@ export default function Showroom({ bikes, first }: { bikes: Motorcycle[]; first:
           <p className="plate mt-2 text-[1.3rem] text-gold-pale">{inrRange(bike.priceLow, bike.priceHigh)}</p>
           <p className="soft text-[1rem]">Ex-showroom Chennai</p>
           <div className="mt-3 flex flex-wrap gap-0.5" role="group" aria-label="Colour">
-            {bike.colours.map((c) => <button key={c.id} type="button" aria-label={c.name} title={c.name} aria-pressed={c.id === colour.id} onClick={() => { play('tick'); setPicked({ ...picked, [bike.slug]: c.id }); }} className={cx('grid h-10 w-11 place-items-center rounded-[3px] border-b-[3px]', c.id === colour.id ? 'border-gold bg-paper/10' : 'border-transparent hover:bg-paper/10')}><TankChip colour={c} className="w-9" /></button>)}
+            {bike.colours.map((c) => <button key={c.id} type="button" aria-label={c.name} title={c.name} aria-pressed={c.id === colour.id} onClick={() => { play('tick'); setPicked({ ...picked, [bike.slug]: c.id }); }} className={cx('grid h-10 w-11 place-items-center rounded-full border-b-[3px]', c.id === colour.id ? 'border-gold bg-paper/10' : 'border-transparent hover:bg-paper/10')}><TankChip colour={c} className="w-9" /></button>)}
           </div>
           <p className="plate mt-1 text-[1.15rem]">{colour.name}</p>
           <div className="mt-4 flex flex-wrap gap-2.5"><Link href={`/motorcycles/${bike.slug}?colour=${colour.id}`} className="btn">Look closer</Link><CartButton item={{ slug: bike.slug, colourId: colour.id }} className="max-sm:hidden" /><WishButton item={{ slug: bike.slug, colourId: colour.id }} name={bike.name} className="size-[3.1rem]" /></div>
@@ -151,10 +153,10 @@ export default function Showroom({ bikes, first }: { bikes: Motorcycle[]; first:
       </div>
       <div className="absolute bottom-6 left-[var(--edge)] flex items-center gap-2 max-md:bottom-auto max-md:top-[calc(var(--head)+0.5rem)]">
         <span className="plate mr-2 text-[1.15rem] tabular-nums">{i + 1} of {n}</span>
-        <button type="button" aria-label="Previous motorcycle" onClick={() => go(turn - 1)} className="grid size-12 place-items-center rounded-[3px] bg-paper text-ink hover:bg-gold-pale"><Arrow className="rotate-180" /></button>
-        <button type="button" aria-label="Next motorcycle" onClick={() => go(turn + 1)} className="grid size-12 place-items-center rounded-[3px] bg-paper text-ink hover:bg-gold-pale"><Arrow /></button>
-        <EngineButton compact className="plate ml-2 flex h-12 min-w-12 items-center justify-center gap-2 rounded-[3px] bg-night/70 text-[1.15rem] ring-1 md:px-4 ring-inset ring-paper/60 hover:bg-night-raised" />
-        <RevButton compact className="grid size-12 place-items-center rounded-[3px] bg-night/70 text-[1.25rem] ring-1 ring-inset ring-paper/60 enabled:hover:bg-night-raised" />
+        <button type="button" aria-label="Previous motorcycle" onClick={() => go(turn - 1)} className="grid size-12 place-items-center rounded-full bg-paper text-ink hover:bg-gold-pale"><Arrow className="rotate-180" /></button>
+        <button type="button" aria-label="Next motorcycle" onClick={() => go(turn + 1)} className="grid size-12 place-items-center rounded-full bg-paper text-ink hover:bg-gold-pale"><Arrow /></button>
+        <EngineButton compact className="plate ml-2 flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-night/70 text-[1.15rem] ring-1 md:px-4 ring-inset ring-paper/60 hover:bg-night-raised" />
+        <RevButton compact className="grid size-12 place-items-center rounded-full bg-night/70 text-[1.25rem] ring-1 ring-inset ring-paper/60 enabled:hover:bg-night-raised" />
       </div>
     </div>
   );

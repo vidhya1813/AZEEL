@@ -15,7 +15,7 @@ export function AuthForm({ mode, next }: { mode: 'in' | 'up'; next: string }) {
       <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" className="input" autoComplete="email" defaultValue={s.email} /></div>
       <div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" className="input" autoComplete={up ? 'new-password' : 'current-password'} aria-describedby={up ? 'pw' : undefined} />{up && <p id="pw" className="hint">At least 10 characters.</p>}</div>
       {s.error && <p className="error" role="alert">{s.error}</p>}
-      <button className="btn justify-self-start" disabled={busy}>{busy ? 'One moment' : up ? 'Create account' : 'Sign in'}</button>
+      <button className="btn justify-self-start" disabled={busy} aria-busy={busy}>{busy ? 'One moment' : up ? 'Create account' : 'Sign in'}</button>
       {!up && <p><Link href="/reset-password" className="link">Forgot your password?</Link></p>}
       <p>{up ? 'Already have an account?' : 'New here?'} <Link href={other} className="link">{up ? 'Sign in' : 'Create an account'}</Link></p>
     </form>
@@ -31,7 +31,7 @@ export function PasswordForm({ step }: { step: 'ask' | 'set' }) {
       {ask ? <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" className="input" autoComplete="email" defaultValue={s.email} /></div>
         : <div className="field"><label htmlFor="password">New password</label><input id="password" name="password" type="password" className="input" autoComplete="new-password" aria-describedby="pw" /><p id="pw" className="hint">At least 10 characters.</p></div>}
       {s.error && <p className="error" role="alert">{s.error}</p>}
-      <button className="btn justify-self-start" disabled={busy}>{busy ? 'One moment' : ask ? 'Send the link' : 'Change password'}</button>
+      <button className="btn justify-self-start" disabled={busy} aria-busy={busy}>{busy ? 'One moment' : ask ? 'Send the link' : 'Change password'}</button>
     </form>
   );
 }

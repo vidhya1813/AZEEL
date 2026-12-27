@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './motion.css' layer(components);
 
 /* AZEEL is set like a mid-century motorcycle catalogue: cream stock, charcoal ink, one bronze spot colour,
    gold kept for metal and light. The dark sections are the same workshop after hours. */
@@ -49,25 +50,83 @@
   .plate, .field > label, .label, .sample { @apply font-plate; font-weight: 600; letter-spacing: 0.012em; line-height: 1.2; }
   .figure { @apply font-plate; font-weight: 500; letter-spacing: -0.005em; line-height: 0.95; font-variant-numeric: lining-nums tabular-nums; }
 
-  /* Buttons are pressed brass plates: square, with a scored line inside the edge. */
-  .btn { text-shadow: none; }
+  /* The main button is a wheel at rest. Point at it and the wheel rolls across, painting the plate behind it. */
   .btn {
     @apply font-plate inline-flex items-center justify-center gap-2 text-center;
-    position: relative; min-height: 3.1rem; padding: 0.65rem 1.5rem; font-size: 1.22rem; font-weight: 600; line-height: 1.1;
-    border-radius: 3px; background: var(--color-ink); color: var(--color-paper-light);
-    transition: background-color 0.2s, color 0.2s, transform 0.12s;
+    --wheel: 2.55rem; --pad: 0.34rem; --near: 1.5rem; --far: calc(var(--wheel) + var(--pad) + 0.8rem);
+    --plate: linear-gradient(#332d26, #1c1916 58%); --lip: #050403; --fill: linear-gradient(#e8c887, #cfa354 60%, #bb8d40); --fill-lip: #7d5b22; --fill-ink: var(--color-night);
+    position: relative; isolation: isolate; min-height: 3.25rem; padding: 0.6rem var(--near) 0.6rem var(--far); font-size: 1.24rem; font-weight: 600; line-height: 1.1; text-shadow: none;
+    border-radius: 99px; background: var(--plate); color: var(--color-paper-light); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 3px 0 var(--lip), 0 9px 18px -9px rgb(0 0 0 / 0.6); translate: 0 0;
+    transition: color 0.3s 0.12s, padding var(--roll) var(--ride), box-shadow 0.3s, translate 0.1s;
+    --roll: 0.62s; --ride: cubic-bezier(0.55, 0.05, 0.15, 1);
   }
-  .btn::after { content: ''; position: absolute; inset: 4px; border: 1px solid currentColor; opacity: 0.32; border-radius: 1px; pointer-events: none; }
-  .btn:hover { background: var(--color-bronze-deep); }
-  .btn:active { transform: translateY(1px); }
+  .btn::before {
+    content: ''; position: absolute; left: var(--pad); top: calc(50% - var(--wheel) / 2); width: var(--wheel); height: var(--wheel); border-radius: 50%; pointer-events: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='20' r='19.5' fill='%2314110e'/%3E%3Ccircle cx='20' cy='20' r='17.4' stroke='%233d342a' stroke-width='1.2' stroke-dasharray='2.2 1.4'/%3E%3Ccircle cx='20' cy='20' r='14.2' fill='%23211c17' stroke='%23ecd49f' stroke-width='1.6'/%3E%3Cpath d='M22.8 18.1L33.6 20.0M22.0 22.8L32.8 24.7M23.4 20.4L30.4 28.7M19.8 23.4L26.8 31.8M22.4 22.4L22.4 33.4M17.6 22.4L17.6 33.4M20.2 23.4L13.2 31.8M16.6 20.4L9.6 28.7M18.0 22.8L7.2 24.7M17.2 18.1L6.4 20.0M16.7 20.8L7.2 15.3M19.1 16.7L9.6 11.3M16.9 18.5L13.2 8.2M21.4 16.9L17.6 6.6M18.6 16.9L22.4 6.6M23.1 18.5L26.8 8.2M20.9 16.7L30.4 11.3M23.3 20.8L32.8 15.3' stroke='%23f3ecdb' stroke-opacity='.8' stroke-width='.75'/%3E%3Ccircle cx='20' cy='20' r='3.6' fill='%23cfa354' stroke='%2314110e' stroke-width='.8'/%3E%3C/svg%3E"); filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); transition: left var(--roll) var(--ride), rotate var(--roll) var(--ride);
+  }
+  .btn::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill); clip-path: inset(0 100% 0 0); transition: clip-path var(--roll) var(--ride); pointer-events: none; }
+  .btn-brass, .night .btn:not(.btn-line) { --plate: linear-gradient(#ecd094, #cfa354 60%, #bb8d40); --lip: #7d5b22; --fill: linear-gradient(#a92a24, #8a1f1b 60%, #741814); --fill-lip: #45100d; --fill-ink: var(--color-paper-light); color: var(--color-night); }
+  .btn:active { translate: 0 3px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 var(--lip), 0 2px 5px -2px rgb(0 0 0 / 0.6); }
   .btn:disabled, .btn[aria-disabled='true'] { opacity: 0.5; }
-  .btn-brass, .night .btn:not(.btn-line) { background: var(--color-gold); color: var(--color-night); }
-  .btn-brass:hover, .night .btn:not(.btn-line):hover { background: var(--color-gold-pale); }
-  .btn-line { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
-  .btn-line::after { display: none; }
-  .btn-line:hover { background: var(--color-ink); color: var(--color-paper-light); box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-  .night .btn-line:hover { background: var(--color-paper); color: var(--color-ink); box-shadow: none; }
-  .btn-small { min-height: 2.6rem; padding: 0.4rem 1rem; font-size: 1.08rem; }
+  .btn[aria-busy='true'] { opacity: 0.85; }
+  .btn[aria-busy='true']::before { animation: turn 0.75s linear infinite; }
+  /* No wheel where there is no room to roll. The paint still sweeps across. */
+  .btn-plain, .btn-small { --near: 1.25rem; --far: 1.25rem; }
+  .btn-small { min-height: 2.65rem; padding-block: 0.4rem; font-size: 1.1rem; --near: 1.1rem; --far: 1.1rem; --roll: 0.4s; }
+  .btn-plain::before, .btn-small:not(.btn-line)::before { display: none; }
+
+  /* The second button is an outline in the dark, and the pointer is the headlamp that finds it. */
+  .btn-line, .night .btn-line { --near: 1.45rem; --far: 1.45rem; background: transparent; color: inherit; box-shadow: none; padding-inline: 1.45rem; }
+  .btn-line:active { box-shadow: none; translate: 0 1px; }
+  .btn-line::before {
+    left: 0; top: 0; width: 100%; height: 100%; z-index: -1; border-radius: inherit; filter: none; opacity: 0; transition: opacity 0.3s;
+    background: radial-gradient(9rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-gold) 78%, transparent), color-mix(in srgb, var(--color-gold) 16%, transparent) 62%);
+  }
+  .btn-line::after {
+    z-index: 0; clip-path: none; padding: 1.5px; background: radial-gradient(7rem circle at var(--mx, 50%) var(--my, 50%), var(--glint, transparent), transparent), currentColor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0.62; transition: opacity 0.3s;
+  }
+  .night .btn-line::before { background: radial-gradient(9rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-gold) 62%, transparent), color-mix(in srgb, var(--color-gold) 8%, transparent) 62%); }
+  .btn-line[aria-pressed='true']::before { opacity: 0.7; }
+
+  @media (hover: hover) {
+    .btn:not(.btn-line, :disabled, [aria-disabled='true'], [aria-busy='true']):hover { color: var(--fill-ink); padding-left: var(--near); padding-right: var(--far); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 3px 0 var(--fill-lip), 0 12px 22px -9px rgb(0 0 0 / 0.65); }
+    .btn:not(.btn-line, :disabled, [aria-disabled='true'], [aria-busy='true']):hover::before { left: calc(100% - var(--wheel) - var(--pad)); rotate: 425deg; }
+    .btn:not(.btn-line, :disabled, [aria-disabled='true'], [aria-busy='true']):hover::after { clip-path: inset(0); }
+    .btn-line:not(:disabled):hover::before, .btn-line:not(:disabled):hover::after { opacity: 1; }
+    .btn:hover:active { translate: 0 3px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 0 0 var(--fill-lip), 0 2px 5px -2px rgb(0 0 0 / 0.6); }
+    .btn-line:hover:active { translate: 0 1px; box-shadow: none; }
+  }
+  /* Keyboard and touch get the same ride. */
+  .btn:not(.btn-line, :disabled):is(:focus-visible, :active) { color: var(--fill-ink); padding-left: var(--near); padding-right: var(--far); }
+  .btn:not(.btn-line, :disabled):is(:focus-visible, :active)::before { left: calc(100% - var(--wheel) - var(--pad)); rotate: 425deg; }
+  .btn:not(.btn-line, :disabled):is(:focus-visible, :active)::after { clip-path: inset(0); }
+  .btn-line:is(:focus-visible, :active)::before { opacity: 1; }
+
+  /* The starter: a red button in a brass ring. With the engine running, the ring becomes its rev counter. */
+  .starter { @apply font-plate inline-flex items-center gap-3; min-height: 3.25rem; padding: 0.2rem 1.4rem 0.2rem 0.25rem; font-size: 1.24rem; font-weight: 600; line-height: 1.1; border-radius: 99px; position: relative; text-shadow: none; }
+  @media (max-width: 40rem) { .starter { gap: 0.6rem; padding-right: 0.2rem; } }
+  .starter-cap { position: relative; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; color: #fff2e0; background: radial-gradient(circle at 38% 28%, #e2574a, #a3231d 46%, #5f120f); box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.35), inset 0 -3px 5px rgb(0 0 0 / 0.45), 0 0 0 3px #14110e, 0 0 0 5px var(--color-gold), 0 5px 12px rgb(0 0 0 / 0.5); transition: transform 0.12s, box-shadow 0.3s; }
+  .starter-cap::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #e2574a; opacity: 0; }
+  .starter-cap::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; opacity: 0; transition: opacity 0.3s; background: conic-gradient(from 225deg, var(--color-gold-pale), #e2574a calc(var(--rev, 0) * 270deg), rgb(236 212 159 / 0.18) 0 270deg, transparent 0); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); }
+  .starter:not([data-running]) .starter-cap::before { animation: call 2.2s 3.6s ease-out 4; }
+  .starter:hover .starter-cap { box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.45), inset 0 -3px 5px rgb(0 0 0 / 0.35), 0 0 0 3px #14110e, 0 0 0 5px var(--color-gold-pale), 0 0 26px 4px rgb(226 87 74 / 0.6); }
+  .starter:active .starter-cap { transform: scale(0.92); }
+  .starter[data-running] .starter-cap { box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.55), 0 0 0 3px #14110e, 0 0 24px 5px rgb(226 87 74 / 0.55); }
+  .starter[data-running] .starter-cap::after { opacity: 1; }
+
+  /* A row of choices with one brass marker that slides to the chosen one. */
+  .switch { position: relative; isolation: isolate; display: flex; gap: 0.15rem; padding: 0.25rem; border-radius: 99px; background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25); }
+  .switch button { @apply font-plate; min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; font-size: 1.16rem; font-weight: 600; white-space: nowrap; transition: color 0.25s; }
+  .switch button:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  .switch button[aria-pressed='true'], .switch button[aria-pressed='true']:hover { color: var(--color-night); background: none; }
+  .switch-mark { position: absolute; z-index: -1; top: 0.25rem; bottom: 0.25rem; left: 0; border-radius: 99px; background: linear-gradient(#ecd094, #cfa354 60%, #bb8d40); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 2px 5px rgb(0 0 0 / 0.35); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.4, 1), width 0.5s cubic-bezier(0.3, 1.1, 0.4, 1); }
+
+  /* A lamp and its beam, laid over a side picture at the motorcycle's own headlamp. */
+  .lamp { position: absolute; left: var(--lx); top: var(--ly); width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.18s; }
+  .lamp::before { content: ''; position: absolute; width: 60cqw; height: 40cqw; left: -1cqw; top: -20cqw; background: conic-gradient(from 77deg at 0 50%, transparent, rgb(255 222 158 / 0.22) 6deg, rgb(255 236 196 / 0.85) 15deg, rgb(255 222 158 / 0.22) 24deg, transparent 31deg); mask: linear-gradient(90deg, #000, rgb(0 0 0 / 0.42) 34%, transparent 88%); }
+  .lamp::after { content: ''; position: absolute; width: 17cqw; height: 17cqw; left: -8.5cqw; top: -8.5cqw; border-radius: 50%; background: radial-gradient(#fffaf0, rgb(255 226 170 / 0.75) 14%, rgb(255 200 120 / 0.22) 42%, transparent 68%); }
+  .lamp-on { animation: ignite 0.55s linear both; }
 
   .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.2s; }
   .link:hover { text-decoration-color: currentColor; }
@@ -124,6 +183,11 @@
   .no-bar::-webkit-scrollbar { display: none; }
 }
 
+@property --paint { syntax: '<color>'; inherits: true; initial-value: #80501f; }
+@property --lit { syntax: '<percentage>'; inherits: true; initial-value: 100%; }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes call { from { opacity: 0.9; transform: none; } to { opacity: 0; transform: scale(1.75); } }
+@keyframes ignite { 0% { opacity: 0; } 8% { opacity: 0.9; } 16% { opacity: 0.1; } 34% { opacity: 0.75; } 44% { opacity: 0.3; } 100% { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes breathe { 50% { opacity: 0.35; } }
 .rise { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -131,5 +195,5 @@
 dialog::backdrop { background: rgb(14 11 8 / 0.62); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }

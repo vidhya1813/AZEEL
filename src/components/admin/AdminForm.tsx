@@ -15,7 +15,7 @@ export function AdminForm({ action, children, button, done = 'Saved.', confirm, 
     }}>
       {children}
       <div className="flex flex-wrap items-center gap-3">
-        <button className={cx('btn', small && 'btn-small')} disabled={busy}>{busy ? 'Saving' : sure ? 'Yes, go ahead' : button}</button>
+        <button className={cx('btn', small && 'btn-small')} disabled={busy} aria-busy={busy}>{busy ? 'Saving' : sure ? 'Yes, go ahead' : button}</button>
         {sure && <><button type="button" className="btn btn-line btn-small" onClick={() => setSure(false)}>No</button><span className="plate text-[1.08rem]">{confirm}</span></>}
         <span role="status" className={cx(msg && (msg.ok ? 'plate text-[1.08rem] text-racing' : 'error'))}>{msg?.text}</span>
       </div>

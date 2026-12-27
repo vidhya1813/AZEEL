@@ -30,7 +30,7 @@ export function TestRideForm({ bikes, shops, user, first, minDate, maxDate, sign
         <div className="field sm:col-span-2"><label htmlFor="note">Anything they should know? <span className="font-normal">Optional</span></label><textarea id="note" name="note" rows={3} maxLength={500} className="input" /></div>
       </div>
       {error && <p className="error" role="alert">{error.text}</p>}
-      <div className={cx('flex flex-wrap items-center gap-4')}>{user ? <button className="btn" disabled={busy}>{busy ? 'Saving' : 'Request this ride'}</button> : <Link href={signIn} className="btn">Sign in to request</Link>}<p className="hint max-w-[24rem]">Bring your driving licence. You will need it to ride.</p></div>
+      <div className={cx('flex flex-wrap items-center gap-4')}>{user ? <button className="btn" disabled={busy} aria-busy={busy}>{busy ? 'Saving' : 'Request this ride'}</button> : <Link href={signIn} className="btn">Sign in to request</Link>}<p className="hint max-w-[24rem]">Bring your driving licence. You will need it to ride.</p></div>
     </form>
   );
 }

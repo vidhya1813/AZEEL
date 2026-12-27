@@ -5,6 +5,7 @@ import { CompanionDock } from '@/components/companion/CompanionDock';
 import { Footer } from '@/components/Footer';
 import { GarageSync } from '@/components/garage';
 import { Header } from '@/components/Header';
+import { Glint } from '@/components/motion/Glint';
 import { SoundSync } from '@/components/sound/controls';
 import { Toast } from '@/components/Toast';
 import { getUser } from '@/lib/auth';
@@ -32,9 +33,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en-IN" className={[gloock, newsreader, sofia, rupee, aref, tamil].map((f) => f.variable).join(' ')} data-scroll-behavior="smooth">
       <body>
-        <a href="#main" className="btn sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+        <a href="#main" className="btn btn-plain sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-6">Skip to content</a>
         <GarageSync signedIn={Boolean(user)} />
         <SoundSync />
+        <Glint />
         <Header user={user && { firstName: user.fullName.split(' ')[0] || 'Account', admin: user.role === 'admin' }} />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />

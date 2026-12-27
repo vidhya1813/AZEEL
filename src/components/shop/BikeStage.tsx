@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { cx, inrRange } from '@/lib/format';
 import type { Motorcycle } from '@/lib/types';
 import { Viewer } from '../three/lazy';
@@ -13,8 +13,8 @@ export function BikeStage({ bike, colourId }: { bike: Motorcycle; colourId?: str
   const item = { slug: bike.slug, colourId: colour.id };
   const pick = (id: string) => { play('tick'); setColour(bike.colours.find((c) => c.id === id)!); window.history.replaceState(null, '', `?colour=${id}`); };
   return (
-    <section data-stage className="night grain relative pt-[var(--head)]" aria-label={bike.name}>
-      <div className="absolute inset-x-0 top-0 h-svh bg-[radial-gradient(ellipse_at_50%_52%,#4b3c2b,#14110e_66%)]" />
+    <section data-stage className="paint-stage night grain relative pt-[var(--head)]" style={{ '--paint': colour.tank } as CSSProperties} aria-label={bike.name}>
+      <div className="paint-glow absolute inset-x-0 top-0 h-svh" /><span className="flood" />
       <div className="relative">
         <div className="shell pt-6"><h1 className="t-1">{bike.name}</h1><p className="t-lead soft mt-2">{bike.headline}</p></div>
         <Viewer slug={bike.slug} name={bike.name} colour={colour} specs={bike.specs} tyres={bike.tyresListed ? bike.tyres : null} />
@@ -24,7 +24,7 @@ export function BikeStage({ bike, colourId }: { bike: Motorcycle; colourId?: str
             <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label="Colour">
               {bike.colours.map((c) => (
                 <button key={c.id} type="button" aria-label={c.name} title={c.name} aria-pressed={c.id === colour.id} onClick={() => pick(c.id)}
-                  className={cx('grid h-14 w-[4.5rem] place-items-center rounded-[3px] border-b-[3px]', c.id === colour.id ? 'border-gold bg-paper/10' : 'border-transparent hover:bg-paper/10')}><TankChip colour={c} className="w-14" /></button>
+                  className={cx('grid h-14 w-[4.5rem] place-items-center rounded-full transition-[background-color,translate] duration-300 hover:-translate-y-1', c.id === colour.id ? 'bg-paper/15 ring-2 ring-gold' : 'hover:bg-paper/10')}><TankChip colour={c} className="w-14" /></button>
               ))}
             </div>
             <p className="hint mt-2 max-w-[34rem]">Colour names are Royal Enfield’s. The shades are matched by eye for the screen, so see the real paint before you decide.</p>

@@ -24,7 +24,7 @@ export function AskDealer({ dealer, bike, colour, user, back }: Props) {
               <div className="field"><label htmlFor={`n-${dealer.id}`}>Full name</label><input id={`n-${dealer.id}`} name="fullName" className="input" autoComplete="name" defaultValue={user.fullName} aria-invalid={error?.field === 'fullName'} /></div>
               <div className="field"><label htmlFor={`p-${dealer.id}`}>Mobile number</label><input id={`p-${dealer.id}`} name="phone" type="tel" inputMode="tel" className="input" autoComplete="tel" defaultValue={user.phone ?? ''} aria-invalid={error?.field === 'phone'} /></div>
               {error && <p className="error" role="alert">{error.text}</p>}
-              <button className="btn justify-self-start" disabled={busy}>{busy ? 'Saving' : 'Save my request'}</button>
+              <button className="btn justify-self-start" disabled={busy} aria-busy={busy}>{busy ? 'Saving' : 'Save my request'}</button>
             </form>
           )}
         </div>

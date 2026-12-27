@@ -9,7 +9,7 @@ const COLS: [string, [string, string][]][] = [
 
 export function Footer() {
   return (
-    <footer className="night grain relative">
+    <footer className="night grain relative overflow-clip">
       <div className="shell relative grid grid-cols-1 gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
         <div className="flex items-start gap-5">
           <Roundel className="size-[1em] shrink-0 text-[6.2rem] text-gold" />
@@ -22,6 +22,7 @@ export function Footer() {
           ))}
         </nav>
       </div>
+      <div data-glint aria-hidden="true" className="relative"><span data-name="AZEEL" className="lit-name">AZEEL</span></div>
       <div className="shell relative border-t border-night-line py-6">
         <p className="soft max-w-[62rem] text-[0.98rem]">AZEEL is an independent project. It is not owned by, endorsed by or an agent of Royal Enfield. Royal Enfield and its model names are trademarks of their owner and are used here to identify the motorcycles. The motorcycles you see are AZEEL studio models drawn from published dimensions, not manufacturer images.</p>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 import { createPortal, useFrame, type ThreeElements } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
+import { persist } from '@/lib/persist';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { Colour } from '@/lib/types';
@@ -10,6 +11,13 @@ import { pulse } from '../sound/player';
 export interface Drive { lamp: number; speed: number; steer: number; /** Trembles with the engine you hear. */ runs: boolean }
 export const still = (): Drive => ({ lamp: 0, speed: 0, steer: 0, runs: false });
 export const modelUrl = (slug: string, lite: boolean) => `/models/${slug}${lite ? '.lite' : ''}.glb`;
+/** All models share one loader, so it only has to learn to try again once. */
+const taught = new WeakSet<object>();
+export const patient = ((loader: { load: unknown }) => {
+  if (taught.has(loader)) return;
+  taught.add(loader);
+  loader.load = persist((loader.load as Parameters<typeof persist>[0]).bind(loader));
+}) as Parameters<typeof useGLTF>[3];
 
 const METALLIC = new Set(['#C6A15B', '#C9A35A', '#D2AC63', '#C79A3F', '#D9B25F', '#B9914A', '#C99F4C']);
 const Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
@@ -50,7 +58,7 @@ interface BikeProps extends Omit<ThreeElements['group'], 'ref'> {
 }
 
 export function Bike({ slug, colour, lite, drive, shadows = false, lampLight = true, onReady, ...group }: BikeProps) {
-  const { scene } = useGLTF(modelUrl(slug, lite), false, true);
+  const { scene } = useGLTF(modelUrl(slug, lite), false, true, patient);
   const own = useRef(still());
   const d = drive ?? own.current;
 

@@ -11,8 +11,10 @@ import { cx } from '@/lib/format';
 import type { Colour, Specs } from '@/lib/types';
 import { useEngineOf } from '../sound/controls';
 import { breeze, throttle } from '../sound/player';
-import { Bike, modelUrl, still, type Drive } from './Bike';
-import { StageBoundary, useOnScreen, useQuality } from './quality';
+import { DialFace } from '../shop/Dials';
+import { Dust, Rush } from './Air';
+import { Bike, modelUrl, patient, still, type Drive } from './Bike';
+import { KeepUp, StageBoundary, useOnScreen, useQuality, useSharpness } from './quality';
 import { FloorShadow, Studio } from './Studio';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -21,12 +23,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const START = { cx: 0.72, cy: 0.98, cz: 4.7, tx: 0.72, ty: 0.86, tz: 0, key: 1, wall: 1, lamp: 1, speed: 0, steer: 0, road: 0, sx: 0, sy: 0.1 };
 type Pose = typeof START;
 /** The opening sequence has its own multipliers, so it can play while someone is already scrolling. */
-interface Rig extends Pose { open: { key: number; wall: number; lamp: number; push: number } }
+interface Rig extends Pose { post: number; open: { key: number; wall: number; lamp: number; push: number } }
+/** Wheel speed on the open road, in radians a second: about 45 km/h, which is what the little clock beside the words shows. */
+const TOP = 38, KMH = 0.33 * 3.6;
 const MOVES: Partial<Pose>[] = [
   { cx: 3.35, cy: 0.98, cz: 1.75, tx: 1.05, ty: 0.72, tz: 0.12, wall: 0.1, key: 0.42, steer: 0.16, sx: 0.17, sy: 0 },
   { cx: 0.98, cy: 0.62, cz: 1.72, tx: 0.62, ty: 0.44, tz: 0, wall: 0.1, key: 0.95, steer: 0, lamp: 0.4, sx: -0.2 },
   { cx: 1.75, cy: 1.42, cz: 1.75, tx: 0.8, ty: 0.8, wall: 0.14, key: 1.05, sx: 0.19 },
-  { cx: -2.35, cy: 1.0, cz: 2.55, tx: 0.95, ty: 0.62, wall: 0, key: 0.3, lamp: 1, speed: 16, road: 1, sx: -0.15 },
+  { cx: -2.35, cy: 1.0, cz: 2.55, tx: 0.95, ty: 0.62, wall: 0, key: 0.55, lamp: 1, speed: TOP, road: 1, sx: -0.15 },
 ];
 const POSES = MOVES.reduce<Pose[]>((all, m) => [...all, { ...all[all.length - 1], ...m }], [START]);
 
@@ -64,18 +68,26 @@ function PaintedWall({ rig }: { rig: Rig }) {
   const aim = useMemo(() => { const o = new THREE.Object3D(); o.position.set(0.72, 1.35, -1.7); return o; }, []);
   useFrame(({ size }) => {
     const lit = rig.wall * rig.open.wall;
-    if (light.current) light.current.intensity = 95 * lit;
+    if (light.current) {
+      // The workshop lamp has nothing to do on the road, so there it plays every street lamp that goes by. One light fewer to draw.
+      const out = rig.road > 0.5;
+      light.current.intensity = out ? 150 * (rig.road - 0.5) : 95 * lit;
+      light.current.position.set(out ? rig.post : 0.72, out ? 3.4 : 4.6, out ? 1.1 : 1.9);
+      if (out) aim.position.set(rig.post - 0.3, 0.4, 0); else aim.position.set(0.72, 1.35, -1.7);
+    }
     mat.current?.color.setScalar(0.03 + 0.97 * lit);
+    // Out on the road there is no wall for the street lamps to fall on.
+    if (mat.current) mat.current.opacity = 1 - rig.road;
     // On tall screens the name shrinks to fit across, and comes down to meet the motorcycle.
     const k = Math.min(1, Math.max(0.5, size.width / size.height / 1.15));
     wall.current?.scale.setScalar(k);
-    if (wall.current) wall.current.position.y = 1.5 - (1 - k) * 0.5;
+    if (wall.current) { wall.current.position.y = 1.5 - (1 - k) * 0.5; wall.current.visible = rig.road < 0.99; }
   });
   return (
     <>
       <primitive object={aim} />
       <spotLight ref={light} position={[0.72, 4.6, 1.9]} target={aim} angle={0.78} penumbra={0.9} decay={1.7} color="#ffdcab" />
-      <mesh ref={wall} position={[0.72, 1.5, -1.7]}><planeGeometry args={[7.2, 3.6]} />{map && <meshStandardMaterial ref={mat} map={map} roughness={0.92} envMapIntensity={0.12} />}</mesh>
+      <mesh ref={wall} position={[0.72, 1.5, -1.7]} renderOrder={-1}><planeGeometry args={[7.2, 3.6]} />{map && <meshStandardMaterial ref={mat} map={map} transparent roughness={0.92} envMapIntensity={0.12} />}</mesh>
     </>
   );
 }
@@ -107,15 +119,32 @@ function Director({ rig, drive, reduced }: { rig: Rig; drive: Drive; reduced: bo
     if (!reduced) { to.x += pointer.x * 0.09; to.y += pointer.y * 0.05; }
     const k = reduced || first.current ? 1 : 1 - Math.exp(-dt * 6);
     first.current = false;
-    camera.position.lerp(to, k); at.lerp(aim, k); camera.lookAt(at);
-    slide.x += ((wide < 1 ? 0 : rig.sx) - slide.x) * k; slide.y += ((wide < 1 ? 0.15 : rig.sy) - slide.y) * k;
+    camera.position.lerp(to, k); at.lerp(aim, k);
+    // The road rushes at the edges of your eye before it moves in the middle.
+    if (!reduced) { camera.fov = 33 + rig.road * 9; if (rig.road > 0.02) camera.position.y += Math.sin(performance.now() * 0.021) * 0.0022 * rig.road; }
+    camera.lookAt(at);
+    slide.x += ((wide < 1 ? 0 : rig.sx) - slide.x) * k; slide.y += ((wide < 1 ? 0.2 : rig.sy) - slide.y) * k;
     camera.setViewOffset(size.width, size.height, -slide.x * size.width, slide.y * size.height, size.width, size.height);
     drive.lamp = rig.lamp * rig.open.lamp; drive.speed = rig.speed; drive.steer = rig.steer; drive.runs = !reduced;
     // Scrolling into the ride opens the throttle, and the wind picks up with it.
-    throttle((rig.speed / 16) * 0.42); breeze(rig.speed / 16);
+    throttle((rig.speed / TOP) * 0.42); breeze(rig.speed / TOP);
     scene.environmentIntensity = 0.02 + 0.92 * rig.key * rig.open.key;
   });
   return null;
+}
+
+/** Reads the wheels in the scene, so it climbs exactly as fast as you scroll. */
+function Clock({ drive, on }: { drive: Drive; on: boolean }) {
+  const needle = useRef<SVGGElement>(null), figure = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!on) return;
+    let id = 0, was = -1;
+    // Only touches the page when the speed has really changed. At a steady pace it costs nothing.
+    const read = () => { id = requestAnimationFrame(read); const v = drive.speed * KMH; if (Math.abs(v - was) < 0.05) return; was = v; if (needle.current) needle.current.style.rotate = `${-130 + (v / 80) * 260}deg`; if (figure.current) figure.current.textContent = String(Math.round(v)); };
+    id = requestAnimationFrame(read);
+    return () => cancelAnimationFrame(id);
+  }, [drive, on]);
+  return <div aria-hidden="true" className="mb-6 flex items-end gap-4"><div className="w-36 rounded-full shadow-[0_14px_24px_#0009]"><DialFace lo={0} hi={80} step={20} needle={needle} /></div><p className="plate pb-3 text-[1.2rem]"><span ref={figure} className="figure mr-1.5 text-[3rem] text-gold-pale">0</span>km/h</p></div>;
 }
 
 export interface Act { id: string; body: ReactNode; side: 'left' | 'right' }
@@ -127,8 +156,9 @@ interface Props { slug: string; name: string; colours: Colour[]; specs: Specs; i
  */
 export default function HomeStage({ slug, name, colours, specs, intro, acts }: Props) {
   const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
-  const rig = useMemo<Rig>(() => ({ ...START, open: { key: 1, wall: 1, lamp: 1, push: 1 } }), []), drive = useMemo<Drive>(still, []);
-  const q = useQuality(), on = useOnScreen(stage);
+  const rig = useMemo<Rig>(() => ({ ...START, post: 9, open: { key: 1, wall: 1, lamp: 1, push: 1 } }), []), drive = useMemo<Drive>(still, []);
+  const q = useQuality(), on = useOnScreen(stage, '-12% 0px');
+  const [dpr, tire] = useSharpness(q);
   useEngineOf(slug, specs, on);
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false), [paint, setPaint] = useState(0);
   const done = useCallback(() => setReady(true), []);
@@ -169,7 +199,7 @@ export default function HomeStage({ slug, name, colours, specs, intro, acts }: P
         <div className="absolute inset-0"><Image src={`/images/bikes/${slug}-${colours[0].id}-side.webp`} alt="" fill priority sizes="100vw" className={cx('object-contain px-[8%] pt-[4.5rem] pb-[38svh] transition-opacity duration-500', ready && 'opacity-0')} /></div>
         {q && !failed && (
           <StageBoundary onFail={() => setFailed(true)}>
-            <Canvas aria-label={`${name} in a dark workshop, headlamp on`} role="img" className={cx('!absolute inset-0 !pointer-events-none', ready ? 'opacity-100' : 'opacity-0')} dpr={q.dpr} frameloop={on ? 'always' : 'never'} eventSource={root as React.RefObject<HTMLElement>} eventPrefix="client"
+            <Canvas aria-label={`${name} in a dark workshop, headlamp on`} role="img" className={cx('!absolute inset-0 !pointer-events-none', ready ? 'opacity-100' : 'opacity-0')} dpr={dpr} frameloop={on ? 'always' : 'never'} eventSource={root as React.RefObject<HTMLElement>} eventPrefix="client"
               gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05, powerPreference: 'high-performance' }} camera={{ position: [0.72, 0.98, 4.7], fov: 33, near: 0.05, far: 30 }}>
               <color attach="background" args={['#100d0a']} /><fog attach="fog" args={['#100d0a', 6, 13]} />
               <Suspense fallback={null}>
@@ -178,6 +208,8 @@ export default function HomeStage({ slug, name, colours, specs, intro, acts }: P
                 <Bike slug={slug} colour={colours[paint]} lite={lite} drive={drive} onReady={done} />
               </Suspense>
               <Road rig={rig} />
+              {!reduced && <><Dust power={() => drive.lamp} count={lite ? 140 : 320} /><Rush ride={() => rig} /></>}
+              <KeepUp ready={ready} onTired={tire} />
               <FloorShadow opacity={0.9} />
               <Director rig={rig} drive={drive} reduced={reduced} />
             </Canvas>
@@ -186,10 +218,11 @@ export default function HomeStage({ slug, name, colours, specs, intro, acts }: P
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#14110e_2%,transparent_42%)]" />
       </div>
       <div className="relative z-10 -mt-[100svh]">
-        <div className="shell flex h-svh items-end pb-[clamp(2rem,6vh,4.5rem)]">{intro}</div>
+        <div className="shell flex h-svh items-end pb-[clamp(2rem,6vh,4.5rem)] max-sm:pb-[5.6rem]">{intro}</div>
         {acts.map((a, i) => (
           <div key={a.id} data-act className={cx('shell flex min-h-[125svh] items-end pb-[16svh] md:items-center md:pb-0', a.side === 'right' && 'md:justify-end')}>
             <div className="w-full max-w-[27rem] [text-shadow:0_0_22px_#14110e,0_0_6px_rgb(20_17_14/.7)] max-md:rounded-[3px] max-md:bg-night/75 max-md:p-5 max-md:backdrop-blur-[2px]">
+              {i === 3 && <Clock drive={drive} on={on && !reduced} />}
               {a.body}
               {i === 2 && (
                 <ul className="mt-5 grid grid-cols-1 gap-0.5" aria-label={`${name} colours`}>
@@ -203,4 +236,4 @@ export default function HomeStage({ slug, name, colours, specs, intro, acts }: P
     </section>
   );
 }
-export const preloadHome = (slug: string) => useGLTF.preload(modelUrl(slug, false), false, true);
+export const preloadHome = (slug: string) => useGLTF.preload(modelUrl(slug, false), false, true, patient);

@@ -1,4 +1,5 @@
 'use client';
+import { PerformanceMonitor } from '@react-three/drei';
 import { Component, useEffect, useState, type ReactNode, type RefObject } from 'react';
 
 export interface Quality { lite: boolean; reduced: boolean; dpr: [number, number] }
@@ -18,6 +19,19 @@ export function useQuality(): Quality | null {
     return () => reduced.removeEventListener('change', read);
   }, []);
   return q;
+}
+
+let tired = false;
+/** Smooth beats sharp. A machine that cannot keep up draws fewer pixels from then on, on every page of the visit. */
+export function useSharpness(q: Quality | null): [number | [number, number], () => void] {
+  const [low, setLow] = useState(tired);
+  return [low ? 1 : q?.dpr ?? 1, () => { tired = true; setLow(true); }];
+}
+/** Watches the frame rate, but only once the model is in and settled. Loading is always uneven and says nothing. */
+export function KeepUp({ ready, onTired }: { ready: boolean; onTired: () => void }) {
+  const [watch, setWatch] = useState(false);
+  useEffect(() => { if (!ready) return; const t = setTimeout(() => setWatch(true), 4000); return () => clearTimeout(t); }, [ready]);
+  return watch && !tired ? <PerformanceMonitor bounds={() => [46, 200]} iterations={6} onDecline={onTired} /> : null;
 }
 
 /** Rendering stops completely while the stage is off screen or the tab is hidden. */

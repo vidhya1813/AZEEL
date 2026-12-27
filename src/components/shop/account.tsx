@@ -27,7 +27,7 @@ export function ProfileForm({ user, towns }: { user: User; towns: string[] }) {
       <div className="field"><label htmlFor="phone">Mobile number</label><input id="phone" name="phone" type="tel" className="input" autoComplete="tel" defaultValue={user.phone ?? ''} /></div>
       <div className="field"><label htmlFor="city">Town</label><select id="city" name="city" className="input" defaultValue={user.city ?? ''}><option value="">Not set</option>{towns.map((t) => <option key={t}>{t}</option>)}</select></div>
       <div className="field"><span className="label">Email</span><p className="flex min-h-12 items-center">{user.email}</p></div>
-      <div className="flex items-center gap-4 sm:col-span-2"><button className="btn" disabled={busy}>{busy ? 'Saving' : 'Save details'}</button><p role="status" className={msg?.ok === false ? 'error' : 'hint'}>{msg?.text}</p></div>
+      <div className="flex items-center gap-4 sm:col-span-2"><button className="btn" disabled={busy} aria-busy={busy}>{busy ? 'Saving' : 'Save details'}</button><p role="status" className={msg?.ok === false ? 'error' : 'hint'}>{msg?.text}</p></div>
     </form>
   );
 }

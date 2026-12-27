@@ -82,7 +82,7 @@ export function CompanionDock() {
               <label htmlFor="companion-text" className="sr-only">Your question</label>
               <textarea ref={field} id="companion-text" rows={1} maxLength={800} value={draft} placeholder="Ask about a motorcycle, price or town" enterKeyHint="send" onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} className="input no-bar max-h-36 resize-none [field-sizing:content]" />
-              {busy ? <button type="button" onClick={stop} className="btn btn-line shrink-0 px-4">Stop</button> : <button className="btn shrink-0 px-4" disabled={!draft.trim()} aria-label="Send"><Send /></button>}
+              {busy ? <button type="button" onClick={stop} className="btn btn-line shrink-0 px-4">Stop</button> : <button className="btn btn-plain shrink-0 px-4" disabled={!draft.trim()} aria-label="Send"><Send /></button>}
             </div>
             <p className="hint mt-2 text-[0.92rem] leading-snug">{mode === 'guide' ? 'Built-in guide. Answers come straight from AZEEL’s records.' : 'AI answers can be wrong. Confirm prices and stock with the showroom.'} <Link href="/privacy#companion" onClick={leave} className="link">What we keep</Link></p>
           </form>

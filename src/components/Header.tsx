@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { cx } from '@/lib/format';
 import { Wordmark } from './Brand';
 import { useGarageReady, useGarageStore } from './garage';
@@ -21,8 +21,9 @@ export function Header({ user }: { user: { firstName: string; admin: boolean } |
   const cart = useGarageStore((s) => s.cart.length), wish = useGarageStore((s) => s.wishlist.length);
 
   useEffect(() => {
-    const stage = document.querySelector('[data-stage]');
-    const read = () => setPast(stage ? stage.getBoundingClientRect().bottom < 80 : window.scrollY > 8);
+    // Any dark stage that is behind the bar right now keeps it dark.
+    const stages = [...document.querySelectorAll('[data-stage]')];
+    const read = () => setPast(stages.length ? !stages.some((s) => { const r = s.getBoundingClientRect(); return r.top < 80 && r.bottom >= 80; }) : window.scrollY > 8);
     read();
     window.addEventListener('scroll', read, { passive: true });
     return () => window.removeEventListener('scroll', read);
@@ -30,7 +31,7 @@ export function Header({ user }: { user: { firstName: string; admin: boolean } |
   useEffect(() => menu.current?.close(), [path]);
 
   const night = dark && !past;
-  const icon = 'relative grid size-11 place-items-center rounded-[3px] text-[1.15rem] hover:bg-current/10';
+  const icon = 'relative grid size-11 place-items-center rounded-full text-[1.15rem] transition-[background-color,scale] hover:bg-current/10 active:scale-90';
   const Badge = ({ n }: { n: number }) => (ready && n > 0 ? <span className="plate absolute right-0.5 top-0.5 grid min-w-[1.15rem] place-items-center rounded-full bg-gold px-1 text-[0.86rem] leading-[1.15rem] text-night">{n}</span> : null);
 
   return (
@@ -43,7 +44,7 @@ export function Header({ user }: { user: { firstName: string; admin: boolean } |
             <ul className="flex gap-1">
               {LINKS.map(([href, label]) => {
                 const here = path === href || path.startsWith(`${href}/`);
-                return <li key={href}><Link href={href} aria-current={here ? 'page' : undefined} className={cx('plate block rounded-[3px] px-3.5 py-2 text-[1.2rem] decoration-2 underline-offset-[6px] hover:underline', here && 'underline')}>{label}</Link></li>;
+                return <li key={href}><Link href={href} aria-current={here ? 'page' : undefined} className={cx('nav-link plate block rounded-[3px] px-3.5 py-2 text-[1.2rem]')}>{label}</Link></li>;
               })}
             </ul>
           </nav>
@@ -61,7 +62,7 @@ export function Header({ user }: { user: { firstName: string; admin: boolean } |
         <div className="relative flex h-full flex-col overflow-y-auto px-[var(--edge)] pb-8">
           <div className="flex h-[var(--head)] shrink-0 items-center justify-between"><Wordmark /><button type="button" autoFocus className={icon} aria-label="Close menu" onClick={() => menu.current?.close()}><Close /></button></div>
           <nav aria-label="Main" className="my-auto py-6"><ul className="grid gap-1">
-            {LINKS.map(([href, label]) => <li key={href}><Link href={href} className="font-display block py-1.5 text-[clamp(2.2rem,10vw,3.4rem)] leading-tight">{label}</Link></li>)}
+            {LINKS.map(([href, label], i) => <li key={href} className="menu-line" style={{ '--i': i } as CSSProperties}><Link href={href} className="font-display block py-1.5 text-[clamp(2.2rem,10vw,3.4rem)] leading-tight">{label}</Link></li>)}
           </ul></nav>
           <div className="flex flex-wrap gap-3">
             <Link href={user ? '/account' : '/sign-in'} className="btn">{user ? 'Your account' : 'Sign in'}</Link>

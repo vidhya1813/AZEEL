@@ -11,8 +11,9 @@ import type { Colour, Specs } from '@/lib/types';
 import { Lamp, Turn } from '../icons';
 import { EngineButton, RevButton, useEngineOf } from '../sound/controls';
 import { play } from '../sound/player';
+import { Switch } from '../motion/Switch';
 import { Bike, still, type Drive } from './Bike';
-import { StageBoundary, useOnScreen, useQuality } from './quality';
+import { KeepUp, StageBoundary, useOnScreen, useQuality, useSharpness } from './quality';
 import { FloorShadow, Studio } from './Studio';
 
 type View = 'whole' | 'engine' | 'tank' | 'seat' | 'exhaust' | 'wheel' | 'cockpit';
@@ -75,6 +76,7 @@ function CameraWork({ view, tick, spin, reduced, controls }: { view: View; tick:
 export default function Viewer({ slug, name, colour, specs, tyres }: { slug: string; name: string; colour: Colour; specs: Specs; tyres: [number, number, number][] | null }) {
   const box = useRef<HTMLDivElement>(null), controls = useRef<Controls>(null);
   const q = useQuality(), on = useOnScreen(box);
+  const [dpr, tire] = useSharpness(q);
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   const [view, setView] = useState<View>('whole'), [tick, setTick] = useState(0);
   const [spin, setSpin] = useState(false), [lamp, setLamp] = useState(false);
@@ -96,7 +98,7 @@ export default function Viewer({ slug, name, colour, specs, tyres }: { slug: str
         <Image src={`/images/bikes/${slug}-hero.webp`} alt={`${name}, three-quarter view`} fill priority sizes="100vw" className={cx('object-contain p-[4%] transition-opacity duration-700', ready && !failed && 'opacity-0')} />
         {q && !failed && (
           <StageBoundary onFail={() => setFailed(true)}>
-            <Canvas className={cx('!absolute inset-0 transition-opacity duration-700', ready ? 'opacity-100' : 'opacity-0')} dpr={q.dpr} frameloop={on ? 'always' : 'never'}
+            <Canvas className={cx('!absolute inset-0 [mask-image:linear-gradient(#000_82%,transparent)] transition-opacity duration-700', ready ? 'opacity-100' : 'opacity-0')} dpr={dpr} frameloop={on ? 'always' : 'never'}
               gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.05, powerPreference: 'high-performance' }} camera={{ position: VIEWS.whole.cam, fov: 32, near: 0.05, far: 40 }}>
               <Suspense fallback={null}>
                 <Studio level={1.7} fill="#4a4238" />
@@ -109,6 +111,7 @@ export default function Viewer({ slug, name, colour, specs, tyres }: { slug: str
               <FloorShadow />
               <OrbitControls ref={controls} makeDefault enablePan={false} enableZoom={false} minPolarAngle={0.5} maxPolarAngle={1.5} rotateSpeed={0.75} autoRotateSpeed={1.6} enableDamping dampingFactor={0.07} onStart={() => setSpin(false)} />
               <CameraWork view={view} tick={tick} spin={spin} reduced={q.reduced} controls={controls} />
+              <KeepUp ready={ready} onTired={tire} />
             </Canvas>
           </StageBoundary>
         )}
@@ -118,18 +121,13 @@ export default function Viewer({ slug, name, colour, specs, tyres }: { slug: str
       </div>
       <div className="shell flex flex-wrap items-center justify-center gap-x-1 gap-y-2 pt-2">
         {!failed && <>
-          <div role="group" aria-label="Camera" className="no-bar flex max-w-full gap-1 overflow-x-auto">
-            {(Object.keys(VIEWS) as View[]).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => go(v)}
-                className={cx('plate min-h-11 whitespace-nowrap rounded-[3px] px-3.5 text-[1.12rem]', view === v ? 'bg-paper text-ink' : 'hover:bg-night-raised')}>{VIEWS[v].label}</button>
-            ))}
-          </div>
+          <Switch label="Camera" value={view} onPick={go} options={(Object.keys(VIEWS) as View[]).map((v) => [v, VIEWS[v].label] as const)} />
           <span className="mx-2 h-6 w-px bg-night-line max-md:hidden" />
-          <button type="button" aria-pressed={lamp} onClick={() => { play('lamp'); setLamp(!lamp); }} className={cx('plate flex min-h-11 items-center gap-2 rounded-[3px] px-3.5 text-[1.12rem]', lamp ? 'bg-gold text-night' : 'hover:bg-night-raised')}><Lamp />Headlamp</button>
-          <button type="button" aria-pressed={spin} onClick={() => { if (view !== 'whole') go('whole'); setSpin(!spin); }} className={cx('plate flex min-h-11 items-center gap-2 rounded-[3px] px-3.5 text-[1.12rem]', spin ? 'bg-gold text-night' : 'hover:bg-night-raised')}><Turn />Turntable</button>
+          <button type="button" aria-pressed={lamp} onClick={() => { play('lamp'); setLamp(!lamp); }} className={cx('plate flex min-h-11 items-center gap-2 rounded-full px-4 text-[1.12rem] transition-colors', lamp ? 'bg-gold text-night' : 'hover:bg-night-raised')}><Lamp />Headlamp</button>
+          <button type="button" aria-pressed={spin} onClick={() => { if (view !== 'whole') go('whole'); setSpin(!spin); }} className={cx('plate flex min-h-11 items-center gap-2 rounded-full px-4 text-[1.12rem] transition-colors', spin ? 'bg-gold text-night' : 'hover:bg-night-raised')}><Turn />Turntable</button>
         </>}
-        <EngineButton className={cx('plate flex min-h-11 items-center gap-2 rounded-[3px] px-3.5 text-[1.12rem]', running ? 'bg-gold text-night' : 'hover:bg-night-raised')} />
-        <RevButton className="plate flex min-h-11 items-center gap-2 rounded-[3px] px-3.5 text-[1.12rem] enabled:hover:bg-night-raised" />
+        <EngineButton className={cx('plate flex min-h-11 items-center gap-2 rounded-full px-4 text-[1.12rem] transition-colors', running ? 'bg-gold text-night' : 'hover:bg-night-raised')} />
+        <RevButton className="plate flex min-h-11 items-center gap-2 rounded-full px-4 text-[1.12rem] transition-colors enabled:hover:bg-night-raised" />
       </div>
     </div>
   );
